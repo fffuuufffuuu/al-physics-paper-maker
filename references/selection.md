@@ -23,6 +23,22 @@ Extract every numbered outcome in the requested chapters from the applicable syl
 
 Seek marks near the user's target while maximizing distinct requested outcomes and avoiding severe chapter imbalance. Prefer one question from each original source PDF; use a second only when its added coverage or mark fit materially improves the set, and explain why. Never silently drop an outcome, exceed a stated tolerance, or relax a hard constraint. State specific uncovered outcomes and the trade-off when complete coverage is infeasible.
 
+## Year and topic distribution
+
+After the two-year exclusion, start with the five most recent distinct eligible exam years for the requested paper and variants, or all available if fewer. Respect explicit year limits. Compare candidates across the window before choosing. Prefer more distinct years and less concentration of marks in one year when scope, marks and coverage are comparable. Expand to older permitted years if needed. Explain any concentration or expansion in the record.
+
+For each subpart, check the applicable syllabus and the intended solution or mark scheme. Separate assessed outcomes, necessary prerequisites and incidental context. Check older questions for removed requirements, changed definitions and unavailable formulae. Exclude open-choice whole questions if any compulsory part requires disallowed content or an unprovided method outside scope. Record allowed prerequisites separately. If a fixed question conflicts or alignment is uncertain, identify the exact part and issue before substitution.
+
+Compare feasible sets by chapter marks, distinct outcomes and task types (explanation, calculation, graph interpretation, sketch or derivation). Follow user weights first. Otherwise cover every requested chapter where feasible, avoid repeatedly testing the same skill and justify major imbalances. Allocate each mark once using subparts or scoring rows. Keep inseparable marks in a shared category and tag all relevant chapters. Reconcile the breakdown to the verified total.
+
+## Refresh avoidance checks
+
+Snapshot the avoidance folder recursively before selection and again immediately before releasing the shortlist or assembled files. Compare relative paths and content hashes so same-name replacements are detected. Include all new or changed files. Recheck every retained question against changes, review removals and recheck any replacement question against the entire current set. Repeat until the last checked snapshot matches delivery. On a conflict, replace open-choice questions and refresh marks, coverage, source map and dependent outputs. Report unreadable or missing material as unresolved.
+
+## HTML selection record
+
+Save a self-contained UTF-8 HTML file in the output folder for every selection, including shortlist-only work. Use the five-column table below in delivery order. Add the assembled question number, source QP and available MS pages in the summary cell. Outside the table include syllabus edition, target and actual marks, exclusions, year counts and marks, chapter marks, task mix, covered and uncovered outcome codes, prerequisites, avoidance files checked and findings, exceptions and trade-offs. Use the paper basename without the QP marker plus `_Map.html`, or a descriptive shortlist name. Regenerate after changes, verify rows and totals against the final source map and link it in the response. Do not copy exam pages into the record.
+
 ## Selection result
 
 Present one row per question, in this exact column order:

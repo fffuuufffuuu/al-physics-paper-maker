@@ -20,16 +20,30 @@ Use the bundled [two-page cover](../assets/cover-template.pdf) unless the user s
 
 ## Mark scheme, when requested
 
+Prefer keeping all scoring rows of one question together on a single answer page when they fit at a legible scale. Combine relevant portions across source pages in order, removing unrelated text, grid lines, images and diagrams. If a split is necessary, break between complete scoring groups, repeat the question number and column headings, indicate continuation and keep alternatives, marks and figures with their criteria. Repaginate the MS independently and verify no rows were lost or duplicated.
+
 Extract only retained answer rows and figures. Keep original scoring criteria, alternatives, and mark codes (`B1`, `C1`, `M1`, `A1`, etc.) with a source identifier for teacher traceability. Renumber displayed questions and Fig references to match the paper. Normalize source-page rotation before adding text; inspect formulas, special symbols, tables and embedded diagrams. Clean source headers/footers and add its requested page numbering.
 
 ## Output naming
 
 Name final PDFs `AL_Physics_Paper{paper}_{QP|MS}_{exam}[_Makeup].pdf`. `Paper{paper}` uses the paper number (for mixed `41`/`42`/`43`, use `Paper4`), `QP` means question paper and `MS` means mark scheme. Use `MT1` for the first monthly test, the specified `MT` number for another monthly test, `Mid` for midterm, and `Final` for final. Ask if the exam type is not given or clear. Add `_Makeup` only for a makeup exam; for example `AL_Physics_Paper4_QP_MT1_Makeup.pdf` and its `MS` counterpart.
 
+## Figure and table typography
+
+Map every figure and table by source paper, original question, kind and suffix. Update both captions and all references (including artwork and MS) together. Preserve suffixes, punctuation, font, weight, baseline and surrounding spacing. Never replace matching numerical data. Measure the complete new label with its actual font and compare its advance with the space between adjacent glyphs. When possible replace only the changed digits in the original text run. If the new text does not fit, retypeset the bounded phrase or line and reposition following text. Do not overlay a full number in a gap left by a single digit.
+
+## Layout and consistency checks
+
+On reopened QP and MS files, automatically compare each edited text run's glyph coordinates with its same-line neighbours. Check for collisions, lost word spaces, displaced punctuation and clipping against page or cell edges. Compare with original spacing, allowing intentional kerning and superscripts. Check extracted labels against the map and render enlarged crops of every edit including adjacent words, such as `Fig. 3.2 shows` and `Table 1.2 for`. Inspect image-only labels visually. Repair failures and rerun the affected checks before delivery.
+
+For title-only edits or swaps, pair each paper with its own MS and record the permitted changed regions first. Preserve the latest corrected source. Compare original and output pages at the same scale, masking only approved title or identifier regions. Require identical unaffected content, page order, question numbers, marks, diagrams and scoring rows. Check the cover, second-page code, every MS header, filenames and any HTML record against the new identity. For content edits, verify each retained part against its source and answer, and investigate unexpected differences outside intended changes.
+
+Before final export repeat the recursive avoidance snapshot check described in the selection workflow, including for exact lists. Reconcile changed files and any affected questions before releasing the QP, MS and selection record.
+
 ## Verify before delivery
 
 1. Every retained question/part appears once in order, and no excluded part remains in the rendered paper or answer PDF. New numbers match the paper and mark scheme.
-2. For **each** question, list all Fig captions/labels and `Fig.` references in question text, artwork and answers. Every reference resolves; no old source-question prefix remains. Correct and rerun the check if needed.
+2. For **each** question, list all figure and table captions and `Fig.` and `Table` references in question text, artwork and answers. Every reference resolves; no old source-question prefix remains. Correct and rerun the check if needed.
 3. Marks sum to the cover total and answer total; cover duration and actual page count agree. The QP's count is divisible by four; each added blank page is at the end, centered, numbered, and included in the cover total. Page 1 is unnumbered; later pages have one correct `current/total` footer.
 4. Render and inspect changed pages, especially first/last pages, formulas, figures, cropped boundaries, overlays and answer tables. Reopen final PDFs and check page counts and extractable text. Normalized whitespace can help locate text split by tabs or line breaks, but visual checking is still required for artwork.
 
