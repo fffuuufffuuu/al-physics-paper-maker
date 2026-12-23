@@ -17,6 +17,11 @@ from pathlib import Path
 from pypdf import PdfReader
 
 
+DEFAULT_LIBRARY = Path(__file__).resolve().parents[1] / "assets" / "past-papers" / "AL"
+LONG_QP = re.compile(
+    r"9702 Physics (?:March|June|November) (20[0-9]{2}) Question Paper\s+([0-9]{2})\.pdf",
+    re.IGNORECASE,
+)
 QP_NAME = re.compile(r"^9702_([msw])(\d{2})_qp_(\d{2})\.pdf$", re.IGNORECASE)
 TOTAL = re.compile(r"\[\s*Total\s*:\s*(\d+)\s*\]", re.IGNORECASE)
 WORD = re.compile(r"[a-z]+|\d+(?:\.\d+)?", re.IGNORECASE)
@@ -80,9 +85,11 @@ def source_files(library: Path) -> tuple[list[tuple[Path, int, str]], list[int]]
         match = QP_NAME.fullmatch(path.name)
         if match:
             found.append((path, 2000 + int(match.group(2)), match.group(3)))
+        elif long_name := LONG_QP.fullmatch(path.name):
+            found.append((path, int(long_name.group(1)), long_name.group(2)))
     years = sorted({year for _, year, _ in found})
     if len(years) < 3:
-        raise ValueError("Need at least three exam years to exclude the latest two")
+        raise ValueError(f"Provide 9702 question papers from at least three exam years in {library} or use --library PATH (latest two years excluded)")
     return found, years[-2:]
 
 
@@ -204,7 +211,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     subparsers = parser.add_subparsers(dest="command", required=True)
     listing = subparsers.add_parser("list", help="List candidate questions for one exact paper code")
-    listing.add_argument("--library", type=Path, required=True)
+    listing.add_argument("--library", type=Path, default=DEFAULT_LIBRARY, help="Override the local AL folder")
     listing.add_argument("--paper", required=True, help="Exact two-digit code, e.g. 42; not 4x")
     listing.add_argument("--term", action="append", help="Optional text prefilter; repeat for OR search")
     listing.add_argument("--json", action="store_true", help="Emit full-text JSON lines")

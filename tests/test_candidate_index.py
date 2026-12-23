@@ -39,13 +39,22 @@ class CandidateIndexTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         return [json.loads(line) for line in result.stdout.splitlines() if line.strip()]
 
-    def test_list_requires_explicit_library_instead_of_using_a_machine_default(self) -> None:
-        result = subprocess.run(
-            [sys.executable, str(SCRIPT), "list", "--paper", "42"],
-            capture_output=True, text=True, encoding="utf-8", check=False,
-        )
-        self.assertEqual(result.returncode, 2)
-        self.assertIn("--library", result.stderr)
+    def test_list_uses_skill_relative_bank_and_long_names(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            script = root / "scripts" / SCRIPT.name
+            script.parent.mkdir()
+            shutil.copyfile(SCRIPT, script)
+            library = root / "assets" / "past-papers" / "AL"
+            for name in ("9702_s24_qp_42.pdf", "9702_s25_qp_42.pdf",
+                         "9702 Physics June 2026 Question Paper  42.pdf"):
+                write_pdf(library / name, [["1 Describe the field. [2]"]])
+            result = subprocess.run(
+                [sys.executable, str(script), "list", "--paper", "42", "--json"],
+                cwd=library, capture_output=True, text=True, encoding="utf-8", check=True,
+            )
+            self.assertEqual(json.loads(result.stdout)["year"], 2024)
+            self.assertIn("[2025, 2026]", result.stderr)
 
     def test_compare_requires_explicit_avoid_directory(self) -> None:
         result = subprocess.run(

@@ -4,3 +4,8 @@ __pycache__/
 .pytest_cache/
 .venv/
 Output/
+
+# Teacher-provided local papers and mark schemes
+/assets/past-papers/**
+!/assets/past-papers/AL/
+!/assets/past-papers/AL/.gitkeep

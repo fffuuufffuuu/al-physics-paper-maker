@@ -4,7 +4,7 @@ Use this for an exact source-question list, or after [selection](selection.md) h
 
 ## Source map and inputs
 
-For each chosen question, record the exact `qp` filename, original question and page span, retained parts and marks, new number, source Fig labels, and answer location. When answers are requested, locate the matching `ms` by replacing `_qp_` with `_ms_` and confirm the printed paper code and question inside both PDFs. Check the next question's start and `[Total: n]` or older subpart marks; a selected question may span pages. For a partial question, isolate only the requested parts and matching answer rows.
+For each chosen question, record the exact `qp` filename, original question and page span, retained parts and marks, new number, source Fig labels, and answer location. When answers are requested, locate the matching `ms` by replacing `_qp_` with `_ms_` or `Question Paper` with `Mark Scheme` and confirm the printed paper code and question inside both PDFs. Check the next question's start and `[Total: n]` or older subpart marks; a selected question may span pages. For a partial question, isolate only the requested parts and matching answer rows.
 
 Even for an exact user-supplied question list, inventory the avoidance folder and compare each question's stem, values, figures and subparts against its files using the checks in [selection](selection.md). Map each retained part against the user-supplied applicable syllabus, checking whether older questions still assess current outcomes. Report conflicts or outdated content and let the user decide whether to replace explicitly chosen questions. If avoidance material or syllabus is unavailable, report what was not checked.
 
