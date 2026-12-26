@@ -11,7 +11,7 @@ Publish one reusable Codex Skill combining the existing Cambridge 9702 question-
 - Bundle the existing two-page cover after removing its prefilled school name and centre number from appearance and text layer. Keep the original PDF unchanged. All exam-specific cover fields must still be updated per use.
 - Link to the official Cambridge 9702 syllabus and require each user to supply the applicable PDF. The syllabus is not bundled in this public repository.
 - Exclude past-paper PDFs, avoidance workbooks, generated papers, and machine-specific paths. Users supply library and avoidance locations; output goes outside the source library.
-- Publish one public GitHub repository `al-physics-paper-maker`. MIT covers new Skill text and code; the bundled cover PDF retains its original rights and is explicitly excluded.
+- Publish one public GitHub repository `al-physics-paper-maker`. MITNC-1.1 covers new Skill text and code; the bundled cover PDF retains its original rights and is explicitly excluded.
 
 ## Approach and package
 
