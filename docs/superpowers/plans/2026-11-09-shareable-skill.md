@@ -14,7 +14,7 @@
 
 - Public repository `al-physics-paper-maker`; one installable Skill; retain original local skills and cover unchanged.
 - Bundle a school-neutralized two-page cover; link the official syllabus and exclude source papers, avoidance files and generated output.
-- MIT covers newly written Skill text and code only; the bundled cover retains original rights.
+- MITNC-1.1 covers newly written Skill text and code only; the bundled cover retains original rights.
 - No absolute machine-specific paths in distributable code or instructions.
 
 ## Review Focus
