@@ -48,4 +48,4 @@ From the Skill folder, run `python -m unittest discover -s tests -v` to check th
 
 ## Rights
 
-New Skill text, documentation and code are MIT-licensed. The bundled cover PDF is **not** MIT-licensed; see [asset rights](ASSET_RIGHTS.md). The MIT license does not cover the contents of `assets/past-papers/`.
+New Skill text, documentation and code are licensed under MITNC-1.1. The bundled cover PDF is **not** licensed under MITNC-1.1; see [asset rights](ASSET_RIGHTS.md). The MITNC-1.1 license does not cover the contents of `assets/past-papers/`.
